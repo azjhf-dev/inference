@@ -32,6 +32,9 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
 
 ## RTX 3080 10 GB (Ampere)
 
+- **Qwen3.8-Flash-Next IQ3_S on Strata**: community-proven usable on this exact class of box
+  (>40 tok/s bursts with 64 GB DDR4, experts on disk; 8 GB VRAM data points too).
+  Numbers and sources: [docs/3080.md](docs/3080.md).
 - **Inkling 2 Mini on 10 GB**: SSD expert-streaming via [atomic-engine @ inkling2-cuda-ampere](https://github.com/azjhf-dev/atomic-engine/tree/inkling2-cuda-ampere).
   Estimate ~5-10 tok/s (SSD-bound); not yet run on the card.
 
