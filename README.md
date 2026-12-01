@@ -53,6 +53,39 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
   [inkling2-mini](https://github.com/azjhf-dev/Avalon/tree/inkling2-mini) and
   [inkling2-upstream-sync-1124](https://github.com/azjhf-dev/Avalon/tree/inkling2-upstream-sync-1124).
 
+## EXL3 engines (ExLlamaV3 format)
+
+Checked 2026-12-01. EXL3 is CUDA-first, so this applies to the 5090 and the 5060 Ti 16 GB;
+nothing here is run on the boxes yet. Surfaced via an r/LocalLLaMA post on the Inkling 2 Mini
+quants below.
+
+- **ExLlamaV3** ([turboderp-org/exllamav3](https://github.com/turboderp-org/exllamav3), MIT,
+  created 2025-04, ~1.9k stars, maintained by turboderp): the engine behind the EXL3 trellis
+  format. Latest release **v1.6.7** (2026-11-13); Inkling 2 Mini support needs **v1.6.8, not
+  yet released** - use the `dev` branch (head 58ae302, 2026-11-29) until then.
+- **TabbyAPI** ([theroyallab/tabbyAPI](https://github.com/theroyallab/tabbyAPI), AGPL-3.0,
+  ~1.5k stars): the standard OpenAI-compatible server front end for ExLlamaV3.
+- **Inkling 2 Mini EXL3 quants** ([turboderp/Inkling-2-Mini-exl3](https://huggingface.co/turboderp/Inkling-2-Mini-exl3),
+  published 2026-11-28 by the ExLlamaV3 author): SC quants at 2.10 / 2.60 / 3.10 / 3.60 / 4.10 /
+  5.10 bpw, card requires v1.6.8 or `dev`. The 26B MoE at 4-5 bpw should sit comfortably on the
+  5060 Ti 16 GB; untested. Fresh upload (141 downloads at check) - treat as experimental until
+  community runs confirm quality.
+- **tqLLM** ([turbo-tan/tqllm](https://github.com/turbo-tan/tqllm), Apache-2.0, created
+  2026-10-02, 159 stars, active; latest tag v1.9.4, main at 61d5f42 2026-11-26): C++ CUDA/Metal
+  engine that also loads EXL3 folders (trellis kernels credited to ExLlamaV3). EXL3 paths:
+  Qwen3.8-27B on NVIDIA 16 GB+ (both cards here in principle) and GLM-5.3-Flash /
+  MiniMax-M3.1-Flash on one 128 GB GB10 (not these boxes). Its published 5060 Ti / 3090 numbers
+  are for its own TurboQuant formats, **not EXL3** - no EXL3 5060 Ti speed figures published
+  anywhere yet. All numbers author-reported.
+- **Adoption flags**: ExLlamaV3 + TabbyAPI are the established pair (multi-year, ~1.9k / ~1.5k
+  stars). tqLLM is unproven: two months old, effectively one author, self-reported benchmarks.
+- **Supply chain**: light check only. ExLlamaV3 compiles CUDA/C++ extensions at install,
+  TabbyAPI is Python on top. tqLLM also ships release binaries - prefer building from the tagged
+  source. No binary audit or hash verification done.
+- **RDNA3 note**: EXL3 on the 7900 XTX is unproven (ExLlamaV3 has a `dev_rocm_test` branch).
+  The only gfx1100 EXL3 numbers so far are the dual-7900-XTX fork rows on
+  [gpu-engine-compare](https://azjhf-dev.github.io/gpu-engine-compare) (single r/ROCm source).
+
 ## Notes
 
 - Forks stay forks: fixes are not sent upstream by default.
