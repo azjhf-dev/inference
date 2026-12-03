@@ -10,6 +10,8 @@ Main index for my local-inference boxes: what runs where, and the forks behind e
 
 Engine-by-GPU benchmark matrix (sourced community rows): [gpu-engine-compare](https://azjhf-dev.github.io/gpu-engine-compare) ([repo](https://github.com/azjhf-dev/gpu-engine-compare)).
 
+Benchmark replications: [DaisyRose-27B vs Qwen3.8-27B](docs/daisyrose-bbw-replication.md) - extract of the Bob-Bench Wide video run plus a runnable replica pack ([bench/daisyrose-replica](bench/daisyrose-replica)); needs runs on the 5090 / 7900 XTX.
+
 ## RTX 5090 + RTX 5060 Ti
 
 Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
