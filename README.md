@@ -43,8 +43,13 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
 - **Qwen3.8-Flash-Next IQ3_S on Strata**: community-proven usable on this exact class of box
   (>40 tok/s bursts with 64 GB DDR4, experts on disk; 8 GB VRAM data points too).
   Numbers and sources: [docs/3080.md](docs/3080.md).
-- **Inkling 2 Mini on 10 GB**: SSD expert-streaming via [atomic-engine @ inkling2-cuda-ampere](https://github.com/azjhf-dev/atomic-engine/tree/inkling2-cuda-ampere).
-  Estimate ~5-10 tok/s (SSD-bound); not yet run on the card.
+- **Inkling 2 Mini on 10 GB: llamAmpere v0.8 vs atomic-engine head-to-head** - llamAmpere's
+  `--preset 10ink` + new 3.7 bpw small-card file is the front-runner (author-measured 86 tok/s
+  decode at ~100K prompts on a 3090 Ti capped to 10 GB); the SSD-streaming fork
+  ([atomic-engine @ inkling2-cuda-ampere](https://github.com/azjhf-dev/atomic-engine/tree/inkling2-cuda-ampere),
+  est. 5-10 tok/s) drops to fallback for low-RAM boxes. Plan, evidence and one-command bench:
+  [docs/3080-llamampere-vs-atomic-engine.md](docs/3080-llamampere-vs-atomic-engine.md).
+  Not yet run on the card.
 
 ## RX 7900 XTX (gfx1100)
 
