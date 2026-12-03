@@ -17,6 +17,10 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
 - **Current setup: two models at once, one per card.** Qwen3.8-Flash-Next as ISTA GSQ-RCO
   IQ3_S on the 5090, Inkling 2 Mini on the 5060 Ti. Guide, pack-conversion steps and the
   dual-server launcher: [basalt @ qfn-iq3s-5090-inkling2-5060ti](https://github.com/azjhf-dev/basalt/tree/qfn-iq3s-5090-inkling2-5060ti).
+- **Swift vs base Inkling 2 Mini head-to-head** on the 5060 Ti: does the Swift fine-tune really
+  cut thinking tokens at flat quality? A/B harness (tokens-to-answer, tok/s, loop markers) on the
+  same branch - [swift-inkling2-headtohead](https://github.com/azjhf-dev/basalt/blob/qfn-iq3s-5090-inkling2-5060ti/docs/models/swift-inkling2-headtohead.md).
+  Needs a run on the box.
 - **Tenet Inkling 2 Mini Unslop on the 5060 Ti** (~103 tok/s decode reported, self-reported by
   the packager): native .basalt pack, replication plan on the same branch -
   [tenet-inkling2-5060ti-replication](https://github.com/azjhf-dev/basalt/blob/qfn-iq3s-5090-inkling2-5060ti/docs/models/tenet-inkling2-5060ti-replication.md).
