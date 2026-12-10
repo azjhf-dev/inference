@@ -70,6 +70,9 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
   attention for CUDA and HIP (RDNA3 at upstream parity, needs a ROCm box to test) on
   [inkling2-mini](https://github.com/azjhf-dev/Avalon/tree/inkling2-mini) and
   [inkling2-upstream-sync-1124](https://github.com/azjhf-dev/Avalon/tree/inkling2-upstream-sync-1124).
+- **Watch: Carnelian** ([android-imdad/Carnelian](https://github.com/android-imdad/Carnelian)) - unproven,
+  19 stars as of 2026-12-10. Fork of [Niko1221/Strata](https://github.com/Niko1221/Strata); under the
+  100-star bar, so watching stars and activity before any adoption.
 
 ## EXL3 engines (ExLlamaV3 format)
 
