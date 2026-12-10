@@ -53,6 +53,13 @@ Basalt is the main engine here ([fork](https://github.com/azjhf-dev/basalt)).
   [docs/3080-llamampere-vs-atomic-engine.md](docs/3080-llamampere-vs-atomic-engine.md).
   Not yet run on the card.
 
+- **Qwen4-35B-A3B on an 8 GB card via Avalon** (r/ROCm post, 2026-12-10, vetted 2026-12-10): author
+  measured 71 tok/s decode / ~1.8-2.0k tok/s prefill at 19K prompt, 41 tok/s at 250K, on a rented RTX 3060 Ti 8 GB
+  (262K ctx, 5.09 bpw hybrid, experts in RAM, MTP drafting; one run each, author-reported, not replicated here).
+  Engine: [freriadoc/Avalon](https://github.com/freriadoc/Avalon) (MIT, 565 stars, since 2026-10, no advisories, no release binaries);
+  model: [freriadoc/Qwen4-35B-A3B-Avalon-GGUF](https://huggingface.co/freriadoc/Qwen4-35B-A3B-Avalon-GGUF) (GGUF, no pickle files).
+  Closest to this 10 GB card; needs a run here. Source: [r/ROCm thread](https://www.reddit.com/r/ROCm/comments/1yh06ui/).
+
 ## RX 7900 XTX (gfx1100)
 
 - **Engine comparison for Qwen3.8-27B (dense)**: Hipfire fastest at 8K-64K, Strata second,
